@@ -1,0 +1,121 @@
+
+AIRLINE MANAGEMENT SYSTEM - COMPLETE DATABASE QUERY FILE
+==========================================================
+
+1. CREATE DATABASE
+------------------
+CREATE DATABASE ams;
+USE ams;
+
+----------------------------------------------------------
+2. CREATE TABLES
+----------------------------------------------------------
+
+-- Flight Table
+CREATE TABLE flight (
+    f_code VARCHAR(20) PRIMARY KEY,
+    f_name VARCHAR(100),
+    src VARCHAR(100),
+    dst VARCHAR(100)
+);
+
+-- Sector Table
+CREATE TABLE sector (
+    flight_code VARCHAR(20),
+    capacity INT,
+    class_code VARCHAR(10),
+    class_name VARCHAR(50),
+    FOREIGN KEY (flight_code) REFERENCES flight(f_code)
+);
+
+-- Customer Table
+CREATE TABLE customer (
+    customer_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    gender VARCHAR(20),
+    phone VARCHAR(20),
+    email VARCHAR(100),
+    pnr_no VARCHAR(20) UNIQUE,
+    address VARCHAR(255),
+    nationality VARCHAR(50),
+    passport_no VARCHAR(50),
+    f_code VARCHAR(20),
+    FOREIGN KEY (f_code) REFERENCES flight(f_code)
+);
+
+-- Journey Table
+CREATE TABLE journey (
+    pnr_no VARCHAR(20) UNIQUE,
+    customer_id INT,
+    f_code VARCHAR(20),
+    jny_date DATE,
+    jny_time TIME,
+    src VARCHAR(100),
+    dst VARCHAR(100),
+    FOREIGN KEY (customer_id) REFERENCES customer(customer_id),
+    FOREIGN KEY (f_code) REFERENCES flight(f_code)
+);
+
+-- Payment Table
+CREATE TABLE payment (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    pnr_no VARCHAR(20),
+    amount INT,
+    payment_method VARCHAR(50),
+    payment_date DATE,
+    status VARCHAR(20),
+    FOREIGN KEY (pnr_no) REFERENCES customer(pnr_no)
+);
+
+-- Cancellation Table
+CREATE TABLE cancellation (
+    cancel_id INT AUTO_INCREMENT PRIMARY KEY,
+    pnr_no VARCHAR(20),
+    cancel_date DATE,
+    refund_amount INT,
+    status VARCHAR(20),
+    FOREIGN KEY (pnr_no) REFERENCES customer(pnr_no)
+);
+
+-- Login Table
+CREATE TABLE login (
+    username VARCHAR(100),
+    password VARCHAR(100)
+);
+
+----------------------------------------------------------
+3. INSERT SAMPLE DATA
+----------------------------------------------------------
+
+INSERT INTO login VALUES ('admin','12345');
+
+INSERT INTO flight VALUES 
+('AI101','Air India','Mumbai','Delhi'),
+('AI102','Air India','Delhi','Mumbai');
+
+INSERT INTO sector VALUES 
+('AI101',180,'EC','Economy'),
+('AI102',180,'EC','Economy');
+
+----------------------------------------------------------
+4. COMMON SELECT QUERIES
+----------------------------------------------------------
+
+-- Show all flights
+SELECT * FROM flight;
+
+-- Show all customers
+SELECT * FROM customer;
+
+-- Show journey details
+SELECT * FROM journey;
+
+-- Show payment details
+SELECT * FROM payment;
+
+-- Show cancellation details
+SELECT * FROM cancellation;
+
+
+==========================================================
+END OF FILE
